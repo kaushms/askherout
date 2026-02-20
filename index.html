@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-container">
+        <!-- Background images preloaded to avoid flicker -->
+        <div class="bg-pattern"></div>
+        <div class="cat-container">
+            <img src="assets/cat_0_neutral.png" id="cat-img" alt="Cute Cat" class="cat-img">
+        </div>
+    </div>
+
+    <!-- Creator/Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="glass-card settings-card">
+            <h2>Create Your Proposal</h2>
+            <div class="input-group">
+                <label>Valentine's Name</label>
+                <input type="text" id="recipient-name" placeholder="Enter name">
+            </div>
+            <div class="input-group">
+                <label>Choose Character</label>
+                <div class="character-grid">
+                    <button class="char-btn active" data-animal="cat">🐱 Cat</button>
+                    <button class="char-btn" data-animal="dog">🐶 Dog</button>
+                    <button class="char-btn" data-animal="panda">🐼 Panda</button>
+                    <button class="char-btn" data-animal="orca">🐳 Orca</button>
+                    <button class="char-btn" data-animal="penguin">🐧 Penguin</button>
+                    <button class="char-btn" data-animal="owl">🦉 Owl</button>
+                </div>
+            </div>
+
+            <div class="share-section" id="share-section"
+                style="display: none; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.5); border-radius: 12px; border: 1px dashed var(--primary-color);">
+                <p style="font-size: 0.9rem; margin-bottom: 8px; font-weight: bold; color: var(--text-color);">Your
+                    Shareable Link!</p>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="share-url-input" readonly
+                        style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--glass-border); font-size: 0.8rem;">
+                    <button id="copy-share-url-btn" class="btn btn-yes"
+                        style="padding: 8px 16px; min-width: auto; min-height: auto; font-size: 0.9rem;">Copy</button>
+                </div>
+            </div>
+
+            <button id="generate-link-btn" class="btn btn-yes" style="margin-top: 20px;">Generate Link</button>
+            <button id="close-settings-btn" class="close-btn">×</button>
+        </div>
+    </div>
+
+
+
+    <!-- Button to open settings -->
+    <button id="open-settings-btn" class="icon-btn">⚙️</button>
+
+    <main class="content-wrapper">
+
+
+        <div class="glass-card" id="main-card">
+            <h1 class="title"></h1>
+            <div class="buttons-container">
+                <button id="yes-btn" class="btn btn-yes">Yes!</button>
+                <button id="no-btn" class="btn btn-no">No</button>
+            </div>
+        </div>
+
+        <div id="success-message" class="hidden">
+            <h1 class="success-text">Yayyy!</h1>
+            <div class="reply-container">
+                <textarea id="reply-input" placeholder="Write your reply... (e.g. Can't wait!)"></textarea>
+                <button id="send-reply-btn" class="btn btn-yes">Share My Answer! 💌</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="hearts-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
